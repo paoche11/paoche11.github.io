@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yu Pan — AI safety research on diffusion models, trustworthy generative AI, and AI-generated content detection.">
+  <meta name="theme-color" content="#edf5ff">
+  <title>Yu Pan · AI Safety Research</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="sections-blue.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('yp-theme') || 'light'; } catch (_) {}
+  </script>
+  <script src="assets/content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#about" aria-label="Yu Pan home"><span aria-hidden="true">yp.</span><strong>Yu Pan</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="#about" class="active" data-nav="about">About</a>
+        <a href="#research" data-nav="research">Research</a>
+        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+      </nav>
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-button" aria-label="Switch to dark theme" title="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="profile-sidebar">
+      <div class="portrait-frame">
+        <img src="assets/feifeishark-avatar.webp" alt="Feifei Shark avatar" class="portrait" width="620" height="500">
+      </div>
+      <div class="identity">
+        <h1>Yu Pan</h1>
+        <p class="role" id="profile-role">Research Assistant</p>
+        <p class="affiliation" id="profile-affiliation">YU Vision Lab<br>Great Bay University</p>
+        <p class="location"><span data-icon="pin"></span><span id="profile-location">China</span></p>
+      </div>
+      <div class="profile-links">
+        <a href="mailto:yupan.sspu@gmail.com" class="email-link"><span data-icon="mail"></span><span>yupan.sspu@gmail.com</span></a>
+        <a href="https://github.com/paoche11" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span><span>GitHub</span><span class="external-arrow">↗</span></a>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="intro-section" id="about" aria-labelledby="intro-heading">
+        <div class="intro-content">
+          <h2 id="intro-heading">
+            <span>Hey, I'm Yu.</span>
+            <span class="intro-subject">I study AI safety.</span>
+          </h2>
+          <div id="about-copy" class="about-copy"></div>
+          <a href="#publications" class="text-link intro-cta"><span>See my papers</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="intro-art">
+          <div class="ocean-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <figure class="shark-print shark-print-hero">
+            <img src="assets/feifeishark-driving.webp" width="678" height="673" alt="">
+          </figure>
+        </div>
+      </section>
+
+      <section id="research" class="section research-section" aria-labelledby="research-heading">
+        <div class="section-heading"><h2 id="research-heading">Research interests</h2></div>
+        <div id="research-grid" class="research-grid"></div>
+      </section>
+
+      <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
+        <div class="section-heading">
+          <h2 id="publications-heading">Publications</h2>
+          <figure class="shark-print shark-print-reading">
+            <img src="assets/feifeishark-reading.webp" width="690" height="520" alt="" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="publications-toolbar">
+          <div class="publication-tabs" role="group" aria-label="Publication selection">
+            <button class="selected" data-pub-mode="selected" aria-pressed="true"><span>Selected</span><span class="tab-count"></span></button>
+            <button data-pub-mode="all" aria-pressed="false"><span>All work</span><span class="tab-count"></span></button>
+            <button data-pub-mode="review" aria-pressed="false"><span>Under review</span><span class="tab-count"></span></button>
+          </div>
+          <button id="search-toggle" class="icon-button search-toggle" aria-label="Search publications" aria-expanded="false" aria-controls="search-panel"><span data-icon="search"></span></button>
+        </div>
+        <div id="search-panel" class="search-panel" hidden><label for="publication-search" class="sr-only">Search by title, author or venue</label><span data-icon="search"></span><input id="publication-search" type="search" placeholder="Search by title, author or venue…" autocomplete="off"><button id="clear-search" class="icon-button" aria-label="Clear search">×</button></div>
+        <div id="publication-list" class="publication-list" aria-live="polite"></div>
+        <div class="publications-bottom"><span>* Equal contribution</span><button id="view-all" class="text-link"><span>View all works</span><span aria-hidden="true">↗</span></button></div>
+      </section>
+
+      <section id="experience" class="section" aria-labelledby="experience-heading">
+        <div class="section-heading"><h2 id="experience-heading">Experience</h2></div>
+        <div id="experience-list" class="experience-grid"></div>
+      </section>
+
+      <section id="education" class="section" aria-labelledby="education-heading">
+        <div class="section-heading"><h2 id="education-heading">Education</h2></div>
+        <div id="education-list" class="education-list"></div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <h2>Come say hi!</h2>
+        <a href="mailto:yupan.sspu@gmail.com" class="contact-button" aria-label="Email Yu Pan"><span data-icon="arrow-up-right"></span></a>
+      </section>
+      <footer><span>© 2026 Yu Pan</span><span>Updated December 2026</span><a href="#about">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript-message">Please enable JavaScript to view the research and publication list.</p></noscript>
+</body>
+</html>
