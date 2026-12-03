@@ -22,8 +22,8 @@ window.PROFILE_CONTENT = {
     }
   ],
   education: [
-    { period: "Sep 2019 — Jun 2023", degree: "M.Sc. in Artificial Intelligence", school: "Shanghai Polytechnic University" },
-    { period: "Jul 2019 — Jun 2023", degree: "Bachelor's in Information Management & Information Systems", school: "North China Institute of Science and Technology" }
+    { period: "2023–2026", degree: "M.Sc. in Artificial Intelligence", school: "Shanghai Polytechnic University" },
+    { period: "2019–2023", degree: "Bachelor's in Information Management & Information Systems", school: "North China Institute of Science and Technology" }
   ],
   publications: [
     {
