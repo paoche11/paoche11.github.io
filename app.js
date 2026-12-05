@@ -23,6 +23,13 @@ const publicationTypes = {
   reasoning: 'Model safety',
   vision: 'Computer vision'
 };
+const rankStyles = {
+  'CCF-A': 'a',
+  'CCF-B': 'b',
+  'CCF-C': 'c',
+  'EI': 'ei',
+  'SCI Q1': 'q1'
+};
 const publicationResources = {
   stediff:{paper:'https://openreview.net/forum?id=O02qsgSUtY',code:'https://github.com/paoche11/STEDiff',image:'assets/stediff.webp'},
   gungnir:{paper:'https://arxiv.org/abs/2502.20650',code:'https://github.com/paoche11/Gungnir',image:'assets/gungnir.webp'},
@@ -84,13 +91,16 @@ function publicationHTML(publication) {
   const resources = publicationResources[publication.id] || {};
   const authors = publication.authors.map(author => author === 'Yu Pan' ? `<strong>Yu Pan${publication.equal ? '*' : ''}</strong>` : escapeHTML(author) + (publication.equal && author === 'Lei Zhang' ? '*' : '')).join(', ');
   const venue = publication.status === 'review' ? 'Under review' : publication.venue;
+  const rank = rankStyles[publication.rank]
+    ? `<span class="rank-badge rank-${rankStyles[publication.rank]}">${escapeHTML(publication.rank)}</span>`
+    : '';
   const title = resources.paper ? `<a href="${resources.paper}" ${external}>${escapeHTML(publication.title)}</a>` : escapeHTML(publication.title);
   const figure = resources.image ? `<a class="publication-visual" href="${resources.paper || resources.code}" ${external} aria-label="${escapeHTML(publication.title)}"><img src="${resources.image}" alt="${escapeHTML(publication.title)} — Figure from the official paper repository" loading="lazy" width="300" height="220"><span class="visual-label">${publication.id === 'stediff' ? 'STEDiff' : publication.id === 'gungnir' ? 'Gungnir' : 'Control ControlNet'} / Paper figure</span></a>` : '';
   const links = [resources.paper ? `<a href="${resources.paper}" ${external}>${icon('file')}Paper ↗</a>` : '',resources.code ? `<a href="${resources.code}" ${external}>${icon('code')}Code ↗</a>` : '',`<button data-cite="${publication.id}" aria-label="Cite ${escapeHTML(publication.title)}">${icon('quote')}Cite</button>`].join('');
   const reviewNote = publication.status === 'review' && !resources.paper && !resources.code
     ? `<span class="unavailable">Manuscript under review</span>`
     : '';
-  return `<article class="publication${resources.image ? '' : ' compact'}" data-publication="${publication.id}">${figure}<div class="publication-content"><div class="publication-meta"><span class="venue-badge${publication.status === 'review' ? ' review' : ''}">${escapeHTML(venue)}</span><span class="pub-type">${publicationTypes[publication.type]}</span></div><h3>${title}</h3><p class="publication-authors">${authors}</p><div class="publication-links">${links}${reviewNote}</div></div></article>`;
+  return `<article class="publication${resources.image ? '' : ' compact'}" data-publication="${publication.id}">${figure}<div class="publication-content"><div class="publication-meta"><span class="venue-badge${publication.status === 'review' ? ' review' : ''}">${escapeHTML(venue)}</span>${rank}<span class="pub-type">${publicationTypes[publication.type]}</span></div><h3>${title}</h3><p class="publication-authors">${authors}</p><div class="publication-links">${links}${reviewNote}</div></div></article>`;
 }
 
 function renderPublications() {
@@ -102,7 +112,7 @@ function renderPublications() {
   let publications = byMode[publicationMode];
   if (searchQuery.trim()) {
     const query = searchQuery.toLocaleLowerCase().trim();
-    publications = publications.filter(publication => `${publication.title} ${publication.authors.join(' ')} ${publication.venue} ${publication.year || ''} ${publicationTypes[publication.type]}`.toLocaleLowerCase().includes(query));
+    publications = publications.filter(publication => `${publication.title} ${publication.authors.join(' ')} ${publication.venue} ${publication.year || ''} ${publication.rank || ''} ${publicationTypes[publication.type]}`.toLocaleLowerCase().includes(query));
   }
   const list = document.getElementById('publication-list');
   if (publications.length === 0) list.innerHTML = `<p class="empty-state">No publications match your search.</p>`;

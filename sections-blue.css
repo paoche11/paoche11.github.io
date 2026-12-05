@@ -2,6 +2,7 @@
 :is(#research, #publications, #experience, #education) {
   --section-tint: color-mix(in srgb, var(--accent) 6%, var(--surface));
   --section-shadow: color-mix(in srgb, var(--accent) 9%, transparent);
+  --card-shadow: 0 3px 0 var(--section-shadow), 0 12px 24px color-mix(in srgb, var(--accent) 4%, transparent);
   border-top: 0;
   padding: 20px 0 36px;
   margin-bottom: 12px;
@@ -18,6 +19,7 @@
 :is(#research, #publications, #experience, #education) .section-heading h2 {
   position: relative;
   width: fit-content;
+  min-width: 0;
   margin: 0;
   padding-bottom: 12px;
   font-family: var(--display, var(--sans));
@@ -25,6 +27,7 @@
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -.7px;
+  text-wrap: balance;
   color: var(--text);
 }
 
@@ -32,30 +35,30 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 39px;
+  width: 44px;
   height: 5px;
   border-radius: 6px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent) 68%, color-mix(in srgb, var(--accent) 22%, transparent));
   content: '';
 }
 
 /* Three illustrated notes for the research interests. */
 #research .research-grid {
-  gap: 15px;
-  padding: 13px;
+  gap: 14px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: 26px;
-  background: var(--section-tint);
+  background: linear-gradient(145deg, var(--section-tint), var(--accent-soft));
 }
 
 #research .research-card,
 #research .research-card + .research-card {
   min-width: 0;
-  padding: 21px 17px 22px;
+  padding: 23px 18px 24px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 19px;
   background: var(--surface);
-  box-shadow: 0 4px 0 var(--section-shadow);
+  box-shadow: var(--card-shadow);
 }
 
 #research .research-symbol {
@@ -68,6 +71,7 @@
   border-radius: 16px 16px 16px 6px;
   background: var(--accent-soft);
   color: var(--accent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 70%, transparent);
   transform: rotate(-5deg);
 }
 
@@ -95,6 +99,7 @@
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -.15px;
+  text-wrap: balance;
 }
 
 #research .research-card p {
@@ -108,11 +113,12 @@
 #publications .publications-toolbar {
   align-items: center;
   gap: 12px;
-  padding: 7px;
+  padding: 8px;
   margin: 0 0 22px;
   border: 1px solid var(--line);
   border-radius: 19px;
   background: var(--section-tint);
+  box-shadow: inset 0 1px 0 var(--surface);
 }
 
 #publications .publication-tabs {
@@ -143,7 +149,7 @@
   border-color: var(--accent);
   background: var(--accent);
   color: var(--surface);
-  box-shadow: 0 3px 0 var(--section-shadow);
+  box-shadow: 0 3px 0 var(--section-shadow), inset 0 1px 0 color-mix(in srgb, var(--surface) 20%, transparent);
 }
 
 #publications .publication-tabs button.selected::after {
@@ -213,7 +219,7 @@
 
 #publications .publication-list {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 #publications .publication,
@@ -221,17 +227,22 @@
   grid-template-columns: 168px minmax(0, 1fr);
   align-items: start;
   gap: 22px;
-  padding: 24px;
+  padding: 25px;
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--surface);
-  box-shadow: 0 4px 0 var(--section-shadow);
+  box-shadow: var(--card-shadow);
   animation: none;
 }
 
 #publications .publication.compact {
   grid-template-columns: minmax(0, 1fr);
-  border-left: 5px solid var(--line);
+  border-left: 4px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+#publications .publication:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  box-shadow: 0 3px 0 var(--section-shadow), 0 0 0 3px var(--accent-soft);
 }
 
 #publications .publication-visual {
@@ -243,6 +254,7 @@
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--accent-soft);
+  box-shadow: 0 3px 0 var(--section-shadow);
 }
 
 #publications .publication-visual img {
@@ -268,8 +280,12 @@
 }
 
 #publications .publication-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 12px;
+  min-width: 0;
+  margin: 0 0 13px;
 }
 
 #publications .venue-badge {
@@ -289,6 +305,85 @@
   color: var(--muted);
 }
 
+/* Rankings are secondary to the publication venue and title. */
+#publications .rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--rank-line, #cedbf0);
+  border-radius: 7px;
+  background: var(--rank-bg, #edf2fa);
+  color: var(--rank-ink, #405571);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1px;
+  overflow-wrap: anywhere;
+}
+
+#publications .rank-a {
+  --rank-bg: #2458cf;
+  --rank-ink: #fff;
+  --rank-line: #2458cf;
+}
+
+#publications .rank-b {
+  --rank-bg: #e7efff;
+  --rank-ink: #1745a4;
+  --rank-line: #bfcef3;
+}
+
+#publications .rank-c {
+  --rank-bg: #eff2ff;
+  --rank-ink: #4d5091;
+  --rank-line: #cfd3f1;
+}
+
+#publications .rank-ei {
+  --rank-bg: #edf3fa;
+  --rank-ink: #3b587c;
+  --rank-line: #cbd8e9;
+}
+
+#publications .rank-q1 {
+  --rank-bg: #e7f5f5;
+  --rank-ink: #155e67;
+  --rank-line: #b9dce0;
+}
+
+:root[data-theme="dark"] #publications .rank-a {
+  --rank-bg: #accaff;
+  --rank-ink: #173565;
+  --rank-line: #accaff;
+}
+
+:root[data-theme="dark"] #publications .rank-b {
+  --rank-bg: #223f72;
+  --rank-ink: #c3d7ff;
+  --rank-line: #4c6c9f;
+}
+
+:root[data-theme="dark"] #publications .rank-c {
+  --rank-bg: #30395e;
+  --rank-ink: #d1d6ff;
+  --rank-line: #59658d;
+}
+
+:root[data-theme="dark"] #publications .rank-ei {
+  --rank-bg: #243b56;
+  --rank-ink: #c4d7f0;
+  --rank-line: #4c6685;
+}
+
+:root[data-theme="dark"] #publications .rank-q1 {
+  --rank-bg: #1e424e;
+  --rank-ink: #b6e7ed;
+  --rank-line: #49717c;
+}
+
 #publications .pub-type {
   display: inline;
   color: var(--muted);
@@ -302,8 +397,9 @@
   color: var(--text);
   font-size: 16px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: -.15px;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
@@ -341,7 +437,7 @@
   gap: 5px;
   padding: 5px 9px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--section-tint);
   color: var(--accent);
   font-size: 13px;
@@ -417,11 +513,11 @@
 }
 
 #experience .experience-card {
-  padding: 24px;
+  padding: 25px;
   border: 1px solid var(--line);
-  border-radius: 23px;
-  background: var(--surface);
-  box-shadow: 0 5px 0 var(--section-shadow);
+  border-radius: 23px 23px 23px 10px;
+  background: linear-gradient(155deg, var(--surface) 74%, var(--section-tint));
+  box-shadow: var(--card-shadow);
 }
 
 #experience .experience-card-top {
@@ -460,6 +556,7 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -.2px;
+  text-wrap: pretty;
 }
 
 #experience .experience-unit {
@@ -491,7 +588,7 @@
   gap: 9px;
   margin-top: 20px;
   padding-top: 17px;
-  border-top: 2px dashed var(--line);
+  border-top: 1px dashed var(--line);
   color: var(--muted);
 }
 
@@ -517,12 +614,14 @@
   gap: 14px;
   padding: 24px 20px;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--section-tint);
+  border-radius: 21px;
+  background: linear-gradient(145deg, var(--section-tint), var(--surface));
+  box-shadow: 0 3px 0 var(--section-shadow);
 }
 
 #education .education-icon {
   display: grid;
+  align-self: start;
   place-items: center;
   width: 40px;
   height: 40px;
@@ -545,6 +644,7 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 #education .education-item p {
@@ -693,6 +793,9 @@
   #publications .publication-meta {
     gap: 7px;
   }
+  #publications .rank-badge {
+    padding: 3px 7px;
+  }
   #publications .pub-type {
     display: inline;
   }
@@ -707,6 +810,17 @@
   }
   #education .education-item {
     padding: 22px 19px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #publications .publication,
+  #publications .publication-links a,
+  #publications .publication-links button {
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  #publications .publication:hover {
+    border-color: color-mix(in srgb, var(--accent) 33%, var(--line));
   }
 }
 

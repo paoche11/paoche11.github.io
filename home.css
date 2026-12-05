@@ -58,7 +58,10 @@
 }
 
 body {
-  background: radial-gradient(ellipse 760px 490px at 91% 2%, var(--body-glow), transparent 90%), var(--bg);
+  background:
+    radial-gradient(ellipse 760px 490px at 91% 2%, var(--body-glow), transparent 90%),
+    radial-gradient(ellipse 640px 400px at 4% 26%, color-mix(in srgb, var(--accent-soft) 70%, transparent), transparent 88%),
+    var(--bg);
 }
 
 .site-header {
@@ -74,7 +77,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 23px;
   background: var(--surface);
-  box-shadow: 0 4px 0 var(--blue-shadow);
+  box-shadow: 0 3px 0 var(--blue-shadow), 0 10px 32px color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .wordmark {
@@ -135,7 +138,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 26px;
   background: var(--surface);
-  box-shadow: 0 6px 0 var(--blue-shadow);
+  box-shadow: 0 4px 0 var(--blue-shadow), 0 12px 32px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .portrait-frame {
@@ -180,7 +183,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 33px;
   background: var(--hero);
-  box-shadow: 0 7px 0 var(--hero-shadow);
+  box-shadow: 0 5px 0 var(--hero-shadow), 0 16px 35px color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .intro-content {
@@ -243,7 +246,7 @@ body {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ocean-top) 68%, var(--accent));
   border-radius: 24px;
-  background: linear-gradient(153deg, var(--ocean-top) 17%, var(--ocean-bottom) 83%);
+  background: radial-gradient(ellipse at 74% 18%, color-mix(in srgb, var(--ocean-ring) 42%, transparent), transparent 64%), linear-gradient(153deg, var(--ocean-top) 17%, var(--ocean-bottom) 83%);
 }
 
 .ocean-shapes {
@@ -332,6 +335,27 @@ body {
 
 .shark-print-reading img { border-radius: 9px; }
 
+.with-shark h2 { min-width: 0; }
+
+.shark-print-magic,
+.shark-print-lake,
+.shark-print-night {
+  flex-shrink: 0;
+  width: clamp(94px, 15vw, 147px);
+  margin: 0 7px 0 0;
+  padding: 5px;
+  border-radius: 18px;
+  box-shadow: 3px 5px 0 var(--blue-shadow), 0 8px 18px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.shark-print-magic { transform: rotate(-5deg); }
+.shark-print-lake { transform: rotate(5deg); }
+.shark-print-night { transform: rotate(-4deg); }
+
+.shark-print-magic img,
+.shark-print-lake img,
+.shark-print-night img { border-radius: 12px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .shark-print-hero.is-in-view {
     animation: shark-drift 4s ease-in-out both;
@@ -339,6 +363,18 @@ body {
 
   .shark-print-reading.is-in-view {
     animation: shark-wiggle 2.8s ease-in-out both;
+  }
+
+  .shark-print-magic.is-in-view,
+  .shark-print-lake.is-in-view,
+  .shark-print-night.is-in-view {
+    animation: shark-bob 3s ease-in-out both;
+  }
+
+  @keyframes shark-bob {
+    0%, 100% { translate: 0 0; }
+    35% { translate: 0 -8px; }
+    70% { translate: 0 -2px; }
   }
 
   @keyframes shark-drift {
@@ -366,8 +402,16 @@ body {
   margin-bottom: 24px;
   border: 1px solid var(--line);
   border-radius: 23px;
-  background: var(--surface);
-  box-shadow: 0 5px 0 var(--blue-shadow);
+  background: linear-gradient(135deg, var(--surface) 42%, var(--blue-bg));
+  box-shadow: 0 4px 0 var(--blue-shadow), 0 10px 24px color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.contact-invite {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
 }
 
 html #contact.contact-section h2 {
@@ -428,6 +472,9 @@ footer { font-size: 11px; }
   .intro-art { grid-area: 1 / 2; min-height: 117px; padding: 10px 5px; border-radius: 17px; }
   .shark-print-hero { width: 90%; padding: 4px; border-radius: 13px; }
   .shark-print-hero img { border-radius: 8px; }
+  .shark-print-magic,
+  .shark-print-lake,
+  .shark-print-night { width: clamp(81px, 26vw, 115px); margin-right: 4px; }
   .ocean-shapes i:nth-child(1), .ocean-shapes i:nth-child(4) { width: 16px; }
   .ocean-shapes i:nth-child(2), .ocean-shapes i:nth-child(3), .ocean-shapes i:nth-child(5) { width: 8px; }
   #contact.contact-section { padding: 15px 13px; }
