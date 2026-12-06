@@ -339,6 +339,7 @@ body {
 
 .shark-print-magic,
 .shark-print-lake,
+.shark-print-graduation,
 .shark-print-night {
   flex-shrink: 0;
   width: clamp(94px, 15vw, 147px);
@@ -350,10 +351,15 @@ body {
 
 .shark-print-magic { transform: rotate(-5deg); }
 .shark-print-lake { transform: rotate(5deg); }
+.shark-print-graduation {
+  width: clamp(146px, 26vw, 236px);
+  transform: rotate(-5deg);
+}
 .shark-print-night { transform: rotate(-4deg); }
 
 .shark-print-magic img,
 .shark-print-lake img,
+.shark-print-graduation img,
 .shark-print-night img { border-radius: 12px; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -367,6 +373,7 @@ body {
 
   .shark-print-magic.is-in-view,
   .shark-print-lake.is-in-view,
+  .shark-print-graduation.is-in-view,
   .shark-print-night.is-in-view {
     animation: shark-bob 3s ease-in-out both;
   }
@@ -475,6 +482,7 @@ footer { font-size: 11px; }
   .shark-print-magic,
   .shark-print-lake,
   .shark-print-night { width: clamp(81px, 26vw, 115px); margin-right: 4px; }
+  .shark-print-graduation { width: clamp(142px, 43vw, 190px); margin-right: 4px; }
   .ocean-shapes i:nth-child(1), .ocean-shapes i:nth-child(4) { width: 16px; }
   .ocean-shapes i:nth-child(2), .ocean-shapes i:nth-child(3), .ocean-shapes i:nth-child(5) { width: 8px; }
   #contact.contact-section { padding: 15px 13px; }
