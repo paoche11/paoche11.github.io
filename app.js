@@ -123,6 +123,7 @@ function renderPublications() {
   } else list.innerHTML = publications.map(publicationHTML).join('');
   document.querySelectorAll('[data-pub-mode]').forEach(button => {
     const selected = button.dataset.pubMode === publicationMode;
+    button.hidden = button.dataset.pubMode === 'review' && byMode.review.length === 0;
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-pressed', String(selected));
     button.querySelector('.tab-count').textContent = byMode[button.dataset.pubMode].length;

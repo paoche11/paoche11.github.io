@@ -27,6 +27,18 @@ window.PROFILE_CONTENT = {
   ],
   publications: [
     {
+      id: "gpo-v",
+      title: "GPO-V: Jailbreak Diffusion Vision Language Model by Global Probability Optimization",
+      authors: ["Yu Pan", "Andi Zhang", "Yi Wang", "Sibei Yang", "Wenjie Wang"],
+      venue: "ICLR 2027 · Accepted",
+      rank: "CCF-A",
+      year: 2027,
+      status: "published",
+      type: "reasoning",
+      featured: true,
+      equal: false
+    },
+    {
       id: "stediff",
       title: "STEDiff: Revealing the Spatial and Temporal Redundancy of Backdoor Attacks in Text-to-Image Diffusion Models",
       authors: ["Yu Pan", "Jiahao Chen", "Lin Wang", "Bingrong Dai", "Wenjie Wang"],
@@ -130,17 +142,6 @@ window.PROFILE_CONTENT = {
       rank: "CCF-A",
       year: 2026,
       status: "published",
-      type: "reasoning",
-      featured: false,
-      equal: false
-    },
-    {
-      id: "gpo-v",
-      title: "GPO-V: Jailbreak Diffusion Vision Language Model by Global Probability Optimization",
-      authors: ["Yu Pan", "Andi Zhang", "Yi Wang", "Sibei Yang", "Wenjie Wang"],
-      venue: "Under review",
-      year: null,
-      status: "review",
       type: "reasoning",
       featured: false,
       equal: false
